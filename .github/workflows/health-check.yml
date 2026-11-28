@@ -42,8 +42,15 @@ jobs:
             --retry \
             --retry-errors-count 2
 
+      # Org profile: same rule — skips only for links proven uncheckable by
+      # the crawler in validation run 46181974102 (18 broken of 218 scanned):
+      # linkedin.com 403 / facebook.com 400 (bot-gated social links);
+      # /stargazers 404 (GitHub serves these only signed-in); GitHub page
+      # furniture the org does not own — marketplace 400, customer-stories
+      # 500, githubassets.com 404, collector.github.com 404,
+      # api.github.com/_private 404. Target unchanged.
       - name: Crawl org profile
         run: |
           npx --yes linkinator@6 https://github.com/embeddedos-org \
-            --skip 'login|signup|sponsors' \
+            --skip 'login|signup|sponsors|linkedin.com|facebook.com|github.com/marketplace|github.com/customer-stories|/stargazers|githubassets.com|collector.github.com|api.github.com/_private' \
             --timeout 10000
