@@ -25,16 +25,19 @@ jobs:
 
       # Live site only. The parked old site (embeddedos-org.github.io) is
       # intentionally NOT crawled: it is frozen and its dead links are expected
-      # (run 45123161806 failed on 13 parked-site 404s). linkedin.com is
-      # skipped: it 403s automated crawlers (same run); the live site links
-      # to it in index.html / Careers. eosim.io, raspberrypi.com, zenodo.org
-      # and opencollective.com also failed in that run but the live site does
-      # not link to them, so no skip is added for them.
+      # (run 45123161806 failed on 13 parked-site 404s). Skips are only for
+      # hosts proven to block automated crawlers, not for real breakage:
+      # - linkedin.com 403, facebook.com 400, instagram.com 429,
+      #   interserver.net 403 (runs 45123161806, 46181784011)
+      # - zeffy.com/en-US/embed 403, embed path only; zeffy.com/ itself
+      #   returns 200, so the host root stays checked (run 46181784011).
+      # eosim.io, raspberrypi.com, zenodo.org and opencollective.com also
+      # failed in run 45123161806, but the live site does not link to them.
       - name: Crawl live site
         run: |
           npx --yes linkinator@6 https://www.embeddedos.org \
             --recurse \
-            --skip 'github.com|googletagmanager|fonts.googleapis|linkedin.com' \
+            --skip 'github.com|googletagmanager|fonts.googleapis|linkedin.com|facebook.com|instagram.com|interserver.net|zeffy.com/en-US/embed' \
             --timeout 10000 \
             --retry \
             --retry-errors-count 2
