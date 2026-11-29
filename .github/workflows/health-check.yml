@@ -23,17 +23,34 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Crawl developer portal
+      # Live site only. The parked old site (embeddedos-org.github.io) is
+      # intentionally NOT crawled: it is frozen and its dead links are expected
+      # (run 45123161806 failed on 13 parked-site 404s). Skips are only for
+      # hosts proven to block automated crawlers, not for real breakage:
+      # - linkedin.com 403, facebook.com 400, instagram.com 429,
+      #   interserver.net 403 (runs 45123161806, 46181784011)
+      # - zeffy.com/en-US/embed 403, embed path only; zeffy.com/ itself
+      #   returns 200, so the host root stays checked (run 46181784011).
+      # eosim.io, raspberrypi.com, zenodo.org and opencollective.com also
+      # failed in run 45123161806, but the live site does not link to them.
+      - name: Crawl live site
         run: |
-          npx --yes linkinator@6 https://embeddedos-org.github.io \
+          npx --yes linkinator@6 https://www.embeddedos.org \
             --recurse \
-            --skip 'github.com|googletagmanager|fonts.googleapis' \
+            --skip 'github.com|googletagmanager|fonts.googleapis|linkedin.com|facebook.com|instagram.com|interserver.net|zeffy.com/en-US/embed' \
             --timeout 10000 \
             --retry \
             --retry-errors-count 2
 
+      # Org profile: same rule — skips only for links proven uncheckable by
+      # the crawler in validation run 46181974102 (18 broken of 218 scanned):
+      # linkedin.com 403 / facebook.com 400 (bot-gated social links);
+      # /stargazers 404 (GitHub serves these only signed-in); GitHub page
+      # furniture the org does not own — marketplace 400, customer-stories
+      # 500, githubassets.com 404, collector.github.com 404,
+      # api.github.com/_private 404. Target unchanged.
       - name: Crawl org profile
         run: |
           npx --yes linkinator@6 https://github.com/embeddedos-org \
-            --skip 'login|signup|sponsors' \
+            --skip 'login|signup|sponsors|linkedin.com|facebook.com|github.com/marketplace|github.com/customer-stories|/stargazers|githubassets.com|collector.github.com|api.github.com/_private' \
             --timeout 10000
