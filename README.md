@@ -117,7 +117,7 @@ work has not been implemented yet.
 | --- | --- | --- |
 | [EoSim](https://github.com/embeddedos-org/EoSim) | public | Hardware and platform simulator (native engine, QEMU and Renode back ends, GUI dashboard, MCP server). |
 | [EoStudio](https://github.com/embeddedos-org/EoStudio) | public | Visual design IDE: UI, 3D, CAD, hardware and code generation. |
-| [eCAD-Hardware-Products](https://github.com/embeddedos-org/eCAD-Hardware-Products) | public | Hardware designs, EE documents and board datasheets. |
+| [ePhysicalAI-PCB-Hardware-Designs](https://github.com/embeddedos-org/ePhysicalAI-PCB-Hardware-Designs) | public | Hardware designs, EE documents and board datasheets. |
 | [epu](https://github.com/embeddedos-org/epu) | public | Architecture planning for the EPU, a proposed heterogeneous processor. |
 | [eFPGA](https://github.com/embeddedos-org/eFPGA) | public | Research on a vendor-neutral, parameterized FPGA/eFPGA fabric. |
 
