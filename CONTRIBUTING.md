@@ -18,7 +18,7 @@ contributions belong in one of the **13 product repos** listed in
 | Fix a bug in the OS kernel | [`embeddedos-org/eos`](https://github.com/embeddedos-org/eos) |
 | Improve a book / docs page | [`embeddedos-org/embeddedos-org.github.io`](https://github.com/embeddedos-org/embeddedos-org.github.io) |
 | Add an app to the marketplace | [`embeddedos-org/eApps`](https://github.com/embeddedos-org/eApps) |
-| Add or change a stack profile | [`embeddedos-org/eFab`](https://github.com/embeddedos-org/eFab) |
+| Add or change a stack profile | `embeddedos-org/embeddedos-stack` (private, formerly `eFab`; needs repository access) |
 | Update **this** landing page | this repo (PR welcome!) |
 
 ## Per-repo contribution guides

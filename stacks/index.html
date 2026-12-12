@@ -12,14 +12,14 @@
 <link rel="apple-touch-icon" href="/og-image.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stacks — EmbeddedOS</title>
-<meta name="description" content="EmbeddedOS Stacks: opinionated, version-pinned bundles of canonical product repos for one-line installs. Powered by the eFab manifest meta-repo.">
+<meta name="description" content="EmbeddedOS Stacks: opinionated, version-pinned bundles of canonical product repos for one-line installs. Defined in the private embeddedos-stack manifest repo (formerly eFab).">
 <meta name="keywords" content="EmbeddedOS, eFab, stack, manifest, ENI, EIPC, eAI, embedded AI, BCI, manifest repo, CMake superproject">
 <meta name="author" content="Srikanth Patchava">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="website">
 <meta property="og:url" content="/stacks/">
 <meta property="og:title" content="EmbeddedOS Stacks — Opinionated, Version-Pinned Bundles">
-<meta property="og:description" content="One-line installs for full EmbeddedOS use cases. Powered by the eFab manifest meta-repo. v0.1.0 ships the eai-edge profile (ENI + EIPC + eAI).">
+<meta property="og:description" content="One-line installs for full EmbeddedOS use cases. Defined in the private embeddedos-stack manifest repo (formerly eFab). v0.1.0 ships the eai-edge profile (ENI + EIPC + eAI).">
 <meta property="og:image" content="/images/hero/hero-main.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,7 +46,7 @@
   "@type": "CollectionPage",
   "name": "EmbeddedOS Stacks",
   "url": "https://embeddedos.org/stacks/",
-  "description": "Opinionated, version-pinned bundles of EmbeddedOS canonical product repos. Powered by the eFab manifest meta-repo.",
+  "description": "Opinionated, version-pinned bundles of EmbeddedOS canonical product repos. Defined in the private embeddedos-stack manifest repo (formerly eFab).",
   "isPartOf": { "@type": "WebSite", "name": "EmbeddedOS", "url": "https://embeddedos.org" },
   "hasPart": [
     {
@@ -72,10 +72,9 @@
 <section class="hero" style="padding:4rem 2rem 3rem;text-align:center">
   <div class="hero-content">
     <h1 style="font-size:2.6rem">🏭 EmbeddedOS Stacks</h1>
-    <p class="subtitle" style="max-width:780px;margin:1rem auto">Opinionated, version-pinned bundles of canonical EmbeddedOS product repos &mdash; one git clone, one <code>cmake</code> invocation, one smoke test. Powered by the <a href="https://github.com/embeddedos-org/eFab" style="color:var(--cyan)" target="_blank" rel="noopener">eFab</a> manifest meta-repo.</p>
+    <p class="subtitle" style="max-width:780px;margin:1rem auto">Opinionated, version-pinned bundles of canonical EmbeddedOS product repos &mdash; one git clone, one <code>cmake</code> invocation, one smoke test. Defined in the private <code>embeddedos-stack</code> (formerly eFab) manifest repo, which public visitors cannot open.</p>
     <div class="hero-buttons">
       <a href="eai-edge.html" class="btn btn-primary">Browse eai-edge →</a>
-      <a href="https://github.com/embeddedos-org/eFab" class="btn btn-outline" target="_blank" rel="noopener">★ eFab on GitHub</a>
     </div>
   </div>
 </section>
@@ -88,7 +87,7 @@
       EmbeddedOS publishes <strong>13 small, independently-versioned product repositories</strong>. That is a deliberate design choice &mdash; <a href="../docs/eipc.html" style="color:var(--cyan)">eIPC</a> alone is a useful secure-IPC layer, <a href="../docs/eai.html" style="color:var(--cyan)">eAI</a> alone is a useful on-device inference framework, and so on.
     </p>
     <p style="color:var(--text-secondary);line-height:1.7;margin:0 0 1rem">
-      A <strong>Stack</strong> is a named, version-pinned bundle of those products built for one specific use case (intelligent edge node, production AI MCU, BCI prototype, &hellip;). Stacks are defined as YAML manifests inside the <a href="https://github.com/embeddedos-org/eFab" style="color:var(--cyan)" target="_blank" rel="noopener"><code>eFab</code></a> meta-repo and consumed via a CMake superproject that fetches each pinned product at configure time.
+      A <strong>Stack</strong> is a named, version-pinned bundle of those products built for one specific use case (intelligent edge node, production AI MCU, BCI prototype, &hellip;). Stacks are defined as YAML manifests inside the private <code>embeddedos-stack</code> (formerly eFab) meta-repo and consumed via a CMake superproject that fetches each pinned product at configure time.
     </p>
     <p style="color:var(--text-secondary);line-height:1.7;margin:0">
       <strong>Stacks ship no product code.</strong> A stack is a recipe. Bugs in the products themselves still belong upstream (file in eAI / eIPC / eNI directly).
@@ -99,7 +98,7 @@
 <section class="section-full section-alt">
 <div class="section" style="max-width:1100px;margin:0 auto;padding:2rem">
   <h2 class="section-title">Available stacks</h2>
-  <p class="section-subtitle">v0.1.0 ships one profile. More land in v0.2 &ndash; v1.0 &mdash; see the <a href="https://github.com/embeddedos-org/eFab/blob/main/docs/roadmap.md" style="color:var(--cyan)" target="_blank" rel="noopener">roadmap</a>.</p>
+  <p class="section-subtitle">v0.1.0 ships one profile. More land in v0.2 &ndash; v1.0 &mdash; see the roadmap in the private <code>embeddedos-stack</code> (formerly eFab) repository.</p>
 <hr class="section-divider"><div class="product-grid" style="margin-top:2rem">
     <div class="product-card" style="border-top:3px solid var(--purple)">
       <div class="card-icon" style="background:var(--purple-dim);color:var(--purple);font-size:1.4rem">🧠</div>
@@ -112,14 +111,13 @@
       </div>
       <div class="card-buttons">
         <a href="eai-edge.html" class="btn btn-sm btn-purple">Profile page</a>
-        <a href="https://github.com/embeddedos-org/eFab/blob/main/manifests/eai-edge.yml" class="btn btn-sm btn-outline" target="_blank" rel="noopener">manifest.yml</a>
       </div>
     </div>
 
     <div class="product-card" style="border-top:3px solid var(--text-muted);opacity:0.55">
       <div class="card-icon" style="background:var(--bg-secondary);color:var(--text-secondary);font-size:1.4rem">⚙️</div>
       <h3>embedded-core <span class="badge" style="background:var(--bg-tertiary);color:var(--text-muted);font-size:.65rem;vertical-align:middle">v0.2 planned</span></h3>
-      <p>Minimum boot-and-run for any embedded target. Bundles eos + eBoot + ebuild. Universally needed by every product, but not yet a graduated stack &mdash; tracked in the <a href="https://github.com/embeddedos-org/eFab/blob/main/docs/roadmap.md" style="color:var(--cyan)" target="_blank" rel="noopener">eFab roadmap</a>.</p>
+      <p>Minimum boot-and-run for any embedded target. Bundles eos + eBoot + ebuild. Universally needed by every product, but not yet a graduated stack &mdash; tracked in the roadmap of the private <code>embeddedos-stack</code> (formerly eFab) repository.</p>
       <div class="card-tags">
         <span class="badge badge-cyan">3 repos</span>
         <span class="badge" style="background:var(--bg-tertiary);color:var(--text-muted)">planned</span>
@@ -129,7 +127,7 @@
     <div class="product-card" style="border-top:3px solid var(--text-muted);opacity:0.55">
       <div class="card-icon" style="background:var(--bg-secondary);color:var(--text-secondary);font-size:1.4rem">🤖</div>
       <h3>smart-edge <span class="badge" style="background:var(--bg-tertiary);color:var(--text-muted);font-size:.65rem;vertical-align:middle">v0.3 planned</span></h3>
-      <p>Production AI on MCU / Cortex-A without BCI. embedded-core + eAI + eIPC. The non-neural sibling of <code>eai-edge</code>. Tracked in the eFab roadmap.</p>
+      <p>Production AI on MCU / Cortex-A without BCI. embedded-core + eAI + eIPC. The non-neural sibling of <code>eai-edge</code>. Tracked in the embeddedos-stack (formerly eFab) roadmap.</p>
       <div class="card-tags">
         <span class="badge badge-cyan">5 repos</span>
         <span class="badge" style="background:var(--bg-tertiary);color:var(--text-muted)">planned</span>
@@ -142,9 +140,9 @@
 
 <section class="section" style="max-width:1100px;margin:0 auto;padding:2rem">
   <h2 class="section-title">Quick start</h2>
-  <pre style="background:var(--bg-secondary);padding:1.25rem;border-radius:var(--radius-md);overflow:auto"><code><span class="cm"># Clone the manifest repo (no product source vendored — just recipes)</span>
-git clone https://github.com/embeddedos-org/eFab.git
-<span class="kw">cd</span> eFab/superproject/eai-edge
+  <pre style="background:var(--bg-secondary);padding:1.25rem;border-radius:var(--radius-md);overflow:auto"><code><span class="cm"># Clone the manifest repo (private: needs access to embeddedos-stack, formerly eFab)</span>
+git clone https://github.com/embeddedos-org/embeddedos-stack.git
+<span class="kw">cd</span> embeddedos-stack/superproject/eai-edge
 
 <span class="cm"># Configure — FetchContent will pull eNI, eIPC, eAI at the pinned tags</span>
 <span class="fn">cmake</span> -B build -DCMAKE_BUILD_TYPE=Release
@@ -160,12 +158,12 @@ git clone https://github.com/embeddedos-org/eFab.git
   <h2 class="section-title">FAQ</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto;padding:0 2rem">
     <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.5rem">
-      <h3 style="color:var(--blue);margin-top:0;border:none;font-size:1rem">Does eFab change the canonical 13 / 14?</h3>
-      <p style="color:var(--text-secondary);font-size:.92rem;margin:0">No. eFab is a meta-repo (like <code>embeddedos-org</code> and <code>embeddedos-org.github.io</code> (archived)), explicitly excluded from the canon count. Canonical roster stays at <strong>13 product repos / 14 reference books</strong>.</p>
+      <h3 style="color:var(--blue);margin-top:0;border:none;font-size:1rem">Does embeddedos-stack (formerly eFab) change the canonical 13 / 14?</h3>
+      <p style="color:var(--text-secondary);font-size:.92rem;margin:0">No. embeddedos-stack is a private meta-repo (like <code>embeddedos-org</code> and <code>embeddedos-org.github.io</code> (archived)), explicitly excluded from the canon count. Canonical roster stays at <strong>13 product repos / 14 reference books</strong>.</p>
     </div>
     <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.5rem">
       <h3 style="color:var(--green);margin-top:0;border:none;font-size:1rem">Where do I file bugs?</h3>
-      <p style="color:var(--text-secondary);font-size:.92rem;margin:0">Bugs in inference / transport / sensor behaviour: file in <a href="https://github.com/embeddedos-org/eAI" style="color:var(--cyan)" target="_blank" rel="noopener">eAI</a>, <a href="https://github.com/embeddedos-org/eIPC" style="color:var(--cyan)" target="_blank" rel="noopener">eIPC</a>, or <a href="https://github.com/embeddedos-org/eNI" style="color:var(--cyan)" target="_blank" rel="noopener">eNI</a>. Wrong version pin, missing smoke test, or new profile request: file in <a href="https://github.com/embeddedos-org/eFab" style="color:var(--cyan)" target="_blank" rel="noopener">eFab</a>.</p>
+      <p style="color:var(--text-secondary);font-size:.92rem;margin:0">Bugs in inference / transport / sensor behaviour: file in <a href="https://github.com/embeddedos-org/eAI" style="color:var(--cyan)" target="_blank" rel="noopener">eAI</a>, <a href="https://github.com/embeddedos-org/eIPC" style="color:var(--cyan)" target="_blank" rel="noopener">eIPC</a>, or <a href="https://github.com/embeddedos-org/eNI" style="color:var(--cyan)" target="_blank" rel="noopener">eNI</a>. Wrong version pin, missing smoke test, or new profile request: tracked in the private <code>embeddedos-stack</code> (formerly eFab) repository.</p>
     </div>
     <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.5rem">
       <h3 style="color:var(--purple);margin-top:0;border:none;font-size:1rem">Why not just merge the three repos?</h3>
@@ -173,7 +171,7 @@ git clone https://github.com/embeddedos-org/eFab.git
     </div>
     <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.5rem">
       <h3 style="color:var(--orange);margin-top:0;border:none;font-size:1rem">Can I propose a new stack?</h3>
-      <p style="color:var(--text-secondary);font-size:.92rem;margin:0">Yes &mdash; open a PR against <a href="https://github.com/embeddedos-org/eFab" style="color:var(--cyan)" target="_blank" rel="noopener">eFab</a> adding a manifest, a CMake superproject, a smoke test, and a docs page. The intake checklist is in <a href="https://github.com/embeddedos-org/eFab/blob/main/docs/architecture.md" style="color:var(--cyan)" target="_blank" rel="noopener">docs/architecture.md</a>.</p>
+      <p style="color:var(--text-secondary);font-size:.92rem;margin:0">Only with access to the private <code>embeddedos-stack</code> (formerly eFab) repository: a new stack is a PR there adding a manifest, a CMake superproject, a smoke test, and a docs page. The intake checklist is <code>docs/architecture.md</code> in that repository.</p>
     </div>
   </div>
 </section>

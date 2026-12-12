@@ -132,11 +132,11 @@ work has not been implemented yet.
 | [embeddedos-org.github.io](https://github.com/embeddedos-org/embeddedos-org.github.io) | public | Older developer portal (parked). |
 | [eBooks](https://github.com/embeddedos-org/eBooks) | public | Books from the EmbeddedOS Research Foundation. |
 
-The [stacks page](stacks/index.html) in this repository describes an `eFab`
-manifest repository with an `eai-edge` profile. eFab was renamed to
-`embeddedos-stack`, so `github.com/embeddedos-org/eFab` now redirects to that
-private repository, which holds the `eai-edge` manifest. Public visitors
-cannot open it.
+The [stacks page](stacks/index.html) in this repository describes the
+`eai-edge` profile. eFab was renamed to `embeddedos-stack`, so
+`github.com/embeddedos-org/eFab` now redirects to that private repository,
+which holds the `eai-edge` manifest. Public visitors cannot open it, so the
+stacks page names the repository without linking to it.
 
 ## Quick start
 

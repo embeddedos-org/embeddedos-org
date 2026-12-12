@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="/stacks/eai-edge.html">
 <meta property="og:title" content="eai-edge — Intelligent Edge Stack (ENI ➜ EIPC ➜ eAI)">
-<meta property="og:description" content="Manifest-pinned bundle of eNI + eIPC + eAI. One clone, one cmake, one smoke test. Powered by the eFab meta-repo.">
+<meta property="og:description" content="Manifest-pinned bundle of eNI + eIPC + eAI. One clone, one cmake, one smoke test. Defined in the private embeddedos-stack repo (formerly eFab).">
 <meta property="og:image" content="/images/hero/hero-main.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,7 +45,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "eai-edge — EmbeddedOS intelligent-edge stack",
-  "description": "Manifest-pinned bundle of eNI + eIPC + eAI. Pipeline: ENI -> EIPC -> eAI. Powered by the eFab meta-repo.",
+  "description": "Manifest-pinned bundle of eNI + eIPC + eAI. Pipeline: ENI -> EIPC -> eAI. Defined in the private embeddedos-stack repo (formerly eFab).",
   "url": "https://embeddedos.org/stacks/eai-edge.html",
   "inLanguage": "en",
   "isPartOf": { "@type": "WebSite", "name": "EmbeddedOS", "url": "https://embeddedos.org" },
@@ -74,9 +74,7 @@
     <h1 style="font-size:2.4rem">🧠 eai-edge <span class="badge badge-green" style="font-size:.7rem;vertical-align:middle">v0.1.0</span></h1>
     <p class="subtitle" style="max-width:780px;margin:1rem auto">Intelligent edge node with neural-interface input &mdash; one git clone, one <code>cmake</code>, one smoke test. Built from <strong>eNI</strong> (neural / sensor input) → <strong>eIPC</strong> (secure transport) → <strong>eAI</strong> (on-device inference).</p>
     <div class="hero-buttons" style="margin-top:1rem">
-      <a href="https://github.com/embeddedos-org/eFab/blob/main/manifests/eai-edge.yml" class="btn btn-primary" target="_blank" rel="noopener">manifest.yml</a>
-      <a href="https://github.com/embeddedos-org/eFab/blob/main/superproject/eai-edge/CMakeLists.txt" class="btn btn-secondary" target="_blank" rel="noopener">CMake superproject</a>
-      <a href="https://github.com/embeddedos-org/eFab" class="btn btn-outline" target="_blank" rel="noopener">★ eFab on GitHub</a>
+      <p style="color:var(--text-muted);margin:0">The manifest and CMake superproject live in the private <code>embeddedos-stack</code> (formerly eFab) repository, which public visitors cannot open.</p>
     </div>
   </div>
 </section>
@@ -104,7 +102,7 @@
 <section class="section-full section-alt">
 <div class="section" style="max-width:1000px;margin:0 auto;padding:2rem">
   <h2 class="section-title">Pinned versions</h2>
-  <p class="section-subtitle">Bumping any of these is a minor version bump for eFab. See the live manifest for the source of truth.</p>
+  <p class="section-subtitle">Bumping any of these is a minor version bump for the manifest. The manifest in the private embeddedos-stack repo (formerly eFab) is the source of truth.</p>
 <hr class="section-divider"><div class="struct-card" style="margin-top:1.5rem">
     <table style="width:100%;border-collapse:collapse">
       <thead>
@@ -127,9 +125,9 @@
 
 <section class="section" style="max-width:1000px;margin:0 auto;padding:2rem">
   <h2 class="section-title">Build &amp; test</h2>
-  <pre style="background:var(--bg-secondary);padding:1.25rem;border-radius:var(--radius-md);overflow:auto"><code><span class="cm"># 1. Clone the manifest repo</span>
-git clone https://github.com/embeddedos-org/eFab.git
-<span class="kw">cd</span> eFab/superproject/eai-edge
+  <pre style="background:var(--bg-secondary);padding:1.25rem;border-radius:var(--radius-md);overflow:auto"><code><span class="cm"># 1. Clone the manifest repo (private: needs access to embeddedos-stack, formerly eFab)</span>
+git clone https://github.com/embeddedos-org/embeddedos-stack.git
+<span class="kw">cd</span> embeddedos-stack/superproject/eai-edge
 
 <span class="cm"># 2. Configure — FetchContent fetches eNI@v0.1.0, eIPC@v0.1.0, eAI@v0.1.0</span>
 <span class="fn">cmake</span> -B build -DCMAKE_BUILD_TYPE=Release
@@ -156,7 +154,7 @@ git clone https://github.com/embeddedos-org/eFab.git
     <div class="hw-item"><h4>host-aarch64-linux</h4><p>build + smoke ✓</p></div>
     <div class="hw-item"><h4>target-stm32f4</h4><p>build only (no host loopback)</p></div>
   </div>
-  <p style="color:var(--text-muted);font-size:.85rem;margin-top:1rem">Adding a target requires a green CI run on that target. See <a href="https://github.com/embeddedos-org/eFab/blob/main/docs/architecture.md" style="color:var(--cyan)" target="_blank" rel="noopener">eFab/docs/architecture.md</a> for the intake checklist.</p>
+  <p style="color:var(--text-muted);font-size:.85rem;margin-top:1rem">Adding a target requires a green CI run on that target. The intake checklist is <code>docs/architecture.md</code> in the private <code>embeddedos-stack</code> (formerly eFab) repository.</p>
 </div>
 </section>
 
@@ -174,7 +172,7 @@ git clone https://github.com/embeddedos-org/eFab.git
         <tr><td style="padding:.5rem">Inference behaviour, agent loop, model loader</td><td style="padding:.5rem"><a href="https://github.com/embeddedos-org/eAI/issues" style="color:var(--cyan)" target="_blank" rel="noopener">eAI / issues</a></td></tr>
         <tr><td style="padding:.5rem">Transport, HMAC, replay protection, broker</td><td style="padding:.5rem"><a href="https://github.com/embeddedos-org/eIPC/issues" style="color:var(--cyan)" target="_blank" rel="noopener">eIPC / issues</a></td></tr>
         <tr><td style="padding:.5rem">Provider, signal processing, decoder, calibration</td><td style="padding:.5rem"><a href="https://github.com/embeddedos-org/eNI/issues" style="color:var(--cyan)" target="_blank" rel="noopener">eNI / issues</a></td></tr>
-        <tr><td style="padding:.5rem">Wrong / weak pin, missing smoke, profile request</td><td style="padding:.5rem"><a href="https://github.com/embeddedos-org/eFab/issues" style="color:var(--cyan)" target="_blank" rel="noopener">eFab / issues</a></td></tr>
+        <tr><td style="padding:.5rem">Wrong / weak pin, missing smoke, profile request</td><td style="padding:.5rem"><code>embeddedos-stack</code> (private; formerly eFab) issues</td></tr>
       </tbody>
     </table>
   </div>
