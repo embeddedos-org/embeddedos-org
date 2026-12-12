@@ -9,7 +9,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-POLICY_SHA = "92cb596c773496ec4df76717e8acf0e6b7700f73"
+POLICY_SHA = "9c70a2440f2cfca5551523fc0a18d7e77bf31ab3"
 WIKI_HASHES = {
     "Development.md": "1f5282b07ef207cd63807da0b77e739329707debc7bfb1bdddcda121607e6fe3",
     "FAQ.md": "e6a54329e9aa3fc8fd36e322b384e9cc317480094eca79a47d6ff85a4cfdf5a7",
@@ -35,7 +35,16 @@ class CommunityGovernanceTest(unittest.TestCase):
         parsed = yaml.safe_load(workflow)
         self.assertIsInstance(parsed, dict)
         triggers = parsed.get("on", parsed.get(True, {}))
-        self.assertIn("pull_request_target", triggers)
+        # `pull_request`, and specifically *not* `pull_request_target`: GitHub
+        # blocks `pull_request_target` by default in public repositories
+        # without an Actions event policy allowlisting it, as of 2026-12-02,
+        # and a blocked run ends in `startup_failure` with zero jobs. Every
+        # run of this workflow did exactly that for ten days while this test
+        # stayed green, because it asserted the trigger that was broken.
+        # The negative assertion is the regression guard: restoring the
+        # blocked event fails here instead of silently grading nothing.
+        self.assertIn("pull_request", triggers)
+        self.assertNotIn("pull_request_target", triggers)
         self.assertIn(
             "uses: embeddedos-org/.github/.github/workflows/"
             f"linked-issue-policy.yml@{POLICY_SHA}",
