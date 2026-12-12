@@ -1,312 +1,253 @@
 <!-- markdownlint-disable-file MD033 MD041 -->
-<!-- This profile README deliberately uses centered-div/badge HTML and opens
-     with the banner, not an H1 (MD033/MD041 disabled above). -->
+<!-- This landing README deliberately uses a centered-div header with a logo
+     and badges, and opens with the banner, not an H1 (MD033/MD041 disabled
+     above). -->
 <div align="center">
 
 <img
   src="https://raw.githubusercontent.com/embeddedos-org/eos/master/docs/book/cover.png"
   width="180" alt="EmbeddedOS">
 
-# 🚀 embeddedos-org
+# embeddedos-org
 
 <!-- begin: org-uniform badges (audit-2026-05) -->
 [![CI](https://github.com/embeddedos-org/embeddedos-org/actions/workflows/ci.yml/badge.svg)](https://github.com/embeddedos-org/embeddedos-org/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/embeddedos-org/embeddedos-org/actions/workflows/codeql.yml/badge.svg)](https://github.com/embeddedos-org/embeddedos-org/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/embeddedos-org/embeddedos-org/badge)](https://securityscorecards.dev/viewer/?uri=github.com/embeddedos-org/embeddedos-org)
 [![Release](https://img.shields.io/github/v/tag/embeddedos-org/embeddedos-org?label=release&sort=semver)](https://github.com/embeddedos-org/embeddedos-org/releases)
 [![License](https://img.shields.io/github/license/embeddedos-org/embeddedos-org)](LICENSE)
 <!-- end: org-uniform badges (audit-2026-05) -->
 
-## The Org Landing Repo — Your Index into the EmbeddedOS Ecosystem
-
-*A single entry point that resolves
-[`github.com/embeddedos-org/embeddedos-org`](https://github.com/embeddedos-org/embeddedos-org)
-into a fully linked tour of every product, book, and live site under the
-EmbeddedOS umbrella.*
-
-<br>
-
-[![Website](https://img.shields.io/badge/🌐_Website-embeddedos--org.github.io-58a6ff?style=for-the-badge)](https://embeddedos-org.github.io)
-[![Org Profile](https://img.shields.io/badge/🏢_Org_Profile-View-bc8cff?style=for-the-badge)](https://github.com/embeddedos-org)
-[![Books](https://img.shields.io/badge/📚_Books-14_titles-3fb950?style=for-the-badge)](https://embeddedos-org.github.io/books.html)
-[![App Store](https://img.shields.io/badge/🏪_App_Store-Browse-f0883e?style=for-the-badge)](https://embeddedos-org.github.io/eApps/)
-[![Docs](https://img.shields.io/badge/📖_Docs-13_modules-79c0ff?style=for-the-badge)](https://embeddedos-org.github.io/docs/)
-[![Stacks](https://img.shields.io/badge/🏭_Stacks-eFab-e3b341?style=for-the-badge)](https://embeddedos-org.github.io/stacks/)
-[![Get Started](https://img.shields.io/badge/🛠_Get_Started-Quickstart-f778ba?style=for-the-badge)](https://embeddedos-org.github.io/getting-started.html)
-
-<br>
-
-[![License](https://img.shields.io/badge/license-MIT-yellow?style=flat-square&logo=opensourceinitiative)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
-[![Code of Conduct](https://img.shields.io/badge/Contributor_Covenant-2.1-purple?style=flat-square)](CODE_OF_CONDUCT.md)
-[![Conventional Commits](https://img.shields.io/badge/Commits-Conventional-orange?style=flat-square)](https://www.conventionalcommits.org/)
-
-**83 Board Ports** · **13 Products** · **41 Categories** · **500K+ Lines** ·
-**65+ Diagrams** · **180+ Citations**
+**Landing index for the EmbeddedOS (EoS) GitHub organization, plus a static
+copy of the EmbeddedOS developer-portal pages.**
 
 </div>
 
-## 🗞️ This week (2026-10-26)
+## Status
 
-- **Two layers for everything (Oct 24 directive, first slices same
-  day):** EmbeddedOS now builds toward an **API layer** (stable C
-  contracts and service APIs other programs integrate against) and
-  an **MCP layer** that wraps it for agents — plus ROS 2 / micro-ROS
-  and Zephyr/FreeRTOS/NuttX interop, modular adoption (take the
-  full stack or a single part like eBoot or eIPC), and home-system
-  support (Zigbee, Thread/Matter, Z-Wave; Alexa, Google Home,
-  HomeKit, Home Assistant) owned by eNet. First slices landed in an
-  extra run the same evening: the eos MQTT implementation design
-  (issue #199 — the net.h client API is declared but stubbed), the
-  eNet home-systems plan (issue #7), and an org-wide MCP/API audit
-  in `.github`.
-- **eos #148, Step 2 complete:** package *options* are interned
-  into owner-held string tables on both the config side (Step 2a)
-  and the package side (Step 2b) — `EosPackageSet` shrank
-  3,979,296 → 1,357,856 bytes at the same 1,260,000-byte
-  `EosConfig` ceiling. Remaining: deps interning (~1.0 MB per side,
-  scoped 2026-10-26) and the packages[128] arena.
-- **Coverage drives:** eVera's scheduler went from file-state
-  checkers through settings-gated wrappers (S1–S3, isolation
-  coverage 42.23% → 73.68%); eDB's #88 slices took `cli.py` to
-  100% statements + branches; eIPC's TLS thread closed end to end
-  (#50/#51 plus the AutoTLSConfig doc correction).
-- **Fast lane:** an eos STM32 startup-assembly defect that was
-  failing ebuild's EoSim Sanity was fixed at the source, and
-  Sanity's first post-fix run is green. The stack's daily KEV gate
-  also corrected the record: CVE-2026-9098 is a Casdoor SAML
-  vulnerability, not cPanel & WHM — the retained entry was
-  superseded, not rewritten.
-- **Contributors:** the www site shipped its "Black Edition" dark
-  theme on master; eCAD added more original EmbeddedOS boards;
-  eos received a queue of focused security-fix PRs (#195–#209),
-  now under daily-loop review; www's dependency-security fix for
-  #101 is in PR #102. Billing split unchanged: eVera green,
-  embeddedos-stack still blocked (0-step jobs) — docs-only,
-  CI-unverified landings there.
+| Area | State |
+| --- | --- |
+| Role | Index and link tree. This repository contains no product code. |
+| Static site files | Present (`index.html`, `docs/`, `eApps/`, `stacks/` and other pages). GitHub Pages is not configured for this repository, so the files here are a working copy, not the deployed site. They differ from what is served at `embeddedos-org.github.io`. |
+| Python checks | `python3 tests/run_all_tests.py` ran 278 distinct tests on 2026-12-11; 27 failed. The runner prints 328 tests and 31 failures because it runs the functional suite twice (as "Functional" and "E2E"). Most failures are checks for page markup and CSS that has since changed. |
+| CI | `.github/workflows/ci.yml` runs `run_all_tests.py` but ends with `\|\| echo "Tests configured"`, so the CI badge stays green even when tests fail. Treat the badge as "the job ran", not "the tests passed". |
 
-## 📖 About this repo
+## What this repository does
 
-`embeddedos-org/embeddedos-org` is the **organisation's namesake landing
-repo**. GitHub
-serves it whenever someone visits
-[`github.com/embeddedos-org/embeddedos-org`](https://github.com/embeddedos-org/embeddedos-org).
-The actual org-profile page at [`github.com/embeddedos-org`](https://github.com/embeddedos-org)
-is rendered from the separate [`.github`](https://github.com/embeddedos-org/.github)
-repo's
-`profile/README.md` — GitHub always prefers that repo's profile page over this
-one when both
-exist. This repo instead serves as a secondary, more detailed index and link tree.
+- Sends visitors to the right EmbeddedOS repository, website, book or
+  documentation page (see the [repository index](#repository-index) below).
+- Holds a static copy of the developer-portal pages: home page, getting
+  started, books, hardware lab, kids page, product documentation pages under
+  [`docs/`](docs/), the app-store page under [`eApps/`](eApps/), and the stacks
+  page under [`stacks/`](stacks/).
+- Keeps a versioned snapshot of the six
+  [GitHub Wiki](https://github.com/embeddedos-org/embeddedos-org/wiki) pages
+  in [`docs/wiki/`](docs/wiki/).
+- Runs repository automation: Markdown lint and offline link check,
+  a canonical-count check, CodeQL, a weekly broken-link crawl of the live
+  website and org profile, a linked-issue policy for pull requests, and a
+  workflow that moves the `release` branch to the latest `vX.Y.Z` tag.
 
-Its only purpose is to **route visitors quickly** to the right downstream artefact:
+## Where it fits in EoS
 
-- 🌐 the **live website** (developer portal)
-- 📚 the **14 reference books** (free PDF downloads)
-- 🏪 the **app store** (60+ apps across 5 form factors)
-- 📖 the **documentation hub** (13 product modules)
-- 🏭 the **stacks hub** (curated, version-pinned bundles via `eFab`)
-- 🧑‍💻 the **product source repos** (26 repos — 13 canonical products plus
-  supporting, meta, and domain repos, full index below)
+This repository belongs to the organization and public layer, alongside
+[`.github`](https://github.com/embeddedos-org/.github) and the websites. Its
+job is to be an index only: it points to the product repositories, which are
+the source of technical truth. The organization profile page at
+[github.com/embeddedos-org](https://github.com/embeddedos-org) is rendered from
+`profile/README.md` in the `.github` repository, not from this file.
 
-![Products Banner](https://img.shields.io/badge/━━%20Product%20Catalogue%20━━-bc8cff?style=flat-square)
+## Websites and books
 
-## 📦 Product Catalogue (13 repos)
-
-### 🔵 Core Platform
-
-| | Repo | Description |
+| Property | URL | Notes |
 | --- | --- | --- |
-| ⚙️ | [**eos**](https://github.com/embeddedos-org/eos) | EoS Embedded Operating system |
-| 🔐 | [**eBoot**](https://github.com/embeddedos-org/eBoot) | Project: Bootloader for Any Hardware |
-| 📡 | [**eIPC**](https://github.com/embeddedos-org/eIPC) | NIA ==>> Secure IPC ==>> AIL |
-| 🛠 | [**ebuild**](https://github.com/embeddedos-org/ebuild) | Next-gen embedded OS build tool |
+| Website | <https://www.embeddedos.org> | The live site that the weekly `health-check` workflow crawls. |
+| Developer portal | <https://embeddedos-org.github.io> | Older portal. The `health-check` workflow describes it as parked and frozen. |
+| Books | <https://embeddedos-org.github.io/books.html> | Lists 14 titles. |
+| App store page | <https://embeddedos-org.github.io/eApps/> | |
+| Documentation hub | <https://embeddedos-org.github.io/docs/> | This repo's copy has 12 product pages plus an index. |
+| Stacks page | <https://embeddedos-org.github.io/stacks/> | |
+| Getting started | <https://embeddedos-org.github.io/getting-started.html> | |
+| Hardware lab | <https://embeddedos-org.github.io/hardware-lab.html> | |
+| Kids page | <https://embeddedos-org.github.io/kids.html> | |
 
-### 🟣 AI & Neural
+## Repository index
 
-| | Repo | Description |
+These are the organization's repositories as listed by GitHub on 2026-12-11.
+Descriptions are short summaries. Read each repository's README for its
+current status. "Planned" means the repository's own description says the
+work has not been implemented yet.
+
+### Platform
+
+| Repo | Visibility | Description |
 | --- | --- | --- |
-| 🧠 | [**eAI**](https://github.com/embeddedos-org/eAI) | AI Layer (AIL → eBot) can be integrated into EoS |
-| 🧬 | [**eNI**](https://github.com/embeddedos-org/eNI) | Neural Interface Adapter |
+| [eos](https://github.com/embeddedos-org/eos) | public | EoS embedded operating system: kernel/RTOS, HAL, drivers, networking, services and product profiles. |
+| [eBoot](https://github.com/embeddedos-org/eBoot) | public | Bootloader with verified boot, A/B slots, recovery and per-board ports. |
+| [eFirmware](https://github.com/embeddedos-org/eFirmware) | public | Firmware image toolkit (C11 library and `efwtool`) for the container that eBoot loads. Early stage. |
+| [ebuild](https://github.com/embeddedos-org/ebuild) | public | Build orchestration tool for EoS images and SDKs. |
 
-### 🟢 Apps & Services
+### Services
 
-| | Repo | Description |
+| Repo | Visibility | Description |
 | --- | --- | --- |
-| 📱 | [**eApps**](https://github.com/embeddedos-org/eApps) | EoS Unified Marketplace & App Store |
-| 🗄 | [**eDB**](https://github.com/embeddedos-org/eDB) | Lightweight embedded database manager — SQL editor, AI query assistance, multi-model |
-| 🌐 | [**eBrowser**](https://github.com/embeddedos-org/eBrowser) | Privacy-first web browser with custom rendering engine |
-| 📄 | [**eOffice**](https://github.com/embeddedos-org/eOffice) | Full office suite — eDocs, eSheets, eSlides, ePlanner, eNotes, eMail, eDrive, eConnect, eDB, eForms, eSway |
+| [eIPC](https://github.com/embeddedos-org/eIPC) | public | Secure inter-process communication: transports, broker, policy and C SDK. |
+| [eSec](https://github.com/embeddedos-org/eSec) | public | Security framework: crypto abstraction, key management, device identity, attestation. Planned; current implementation lives in `eos/services/security`. |
+| [eNet](https://github.com/embeddedos-org/eNet) | public | Networking subsystem design. Planned; current implementation lives in `eos/net`. |
+| [eAI](https://github.com/embeddedos-org/eAI) | public | AI layer: model and tensor runtime that can be integrated into EoS. |
+| [eLLM](https://github.com/embeddedos-org/eLLM) | public | On-device LLM inference engine ("eAI LLM"). Formerly `eosllm`; GitHub redirects the old name. |
+| [eDB](https://github.com/embeddedos-org/eDB) | public | Embedded multi-model database built on SQLite (Python). |
+| [eFlow](https://github.com/embeddedos-org/eFlow) | public | Visual programming and dataflow authoring. Planned. |
+| [eVera](https://github.com/embeddedos-org/eVera) | public | Autonomous personal AI agent. |
 
-### 🟠 Tools & Hardware
+### Domains and applications
 
-| | Repo | Description |
+| Repo | Visibility | Description |
 | --- | --- | --- |
-| 🔬 | [**EoSim**](https://github.com/embeddedos-org/EoSim) | Hardware and platform simulator — 63+ boards, QEMU, GUI renderers, MCP server for AI agents |
-| 🎨 | [**EoStudio**](https://github.com/embeddedos-org/EoStudio) | Visual design IDE — UI, 3D, CAD, games, hardware, code generation |
-| 🔩 | [**eCAD-Hardware-Products**](https://github.com/embeddedos-org/eCAD-Hardware-Products) | Hardware designs + EE docs + Board datasheets of multiple products |
-| 💾 | [**eFirmware**](https://github.com/embeddedos-org/eFirmware) | Board firmware images and flashing tooling |
+| [eNI](https://github.com/embeddedos-org/eNI) | public | Neural interface adapter. |
+| [eos-health](https://github.com/embeddedos-org/eos-health) | public | Mono-repo for wearable health devices and their companion app. |
+| [eos-aero](https://github.com/embeddedos-org/eos-aero) | public | Aerospace domain repository. Research and concept stage; nothing has been built or flown. |
+| [eApps](https://github.com/embeddedos-org/eApps) | public | Application marketplace and app store. |
+| [eBrowser](https://github.com/embeddedos-org/eBrowser) | public | Embedded web browser. |
+| [eOffice](https://github.com/embeddedos-org/eOffice) | public | Office suite (documents, sheets, slides, notes, mail and more). |
+| [eSyncBridge-Agents](https://github.com/embeddedos-org/eSyncBridge-Agents) | public | Self-hostable workplace chat sync plus AI agents over REST and MCP. |
 
-### 🟡 Security, Networking & Dataflow
+### Engineering and hardware
 
-| | Repo | Description |
+| Repo | Visibility | Description |
 | --- | --- | --- |
-| 🔒 | [**eSec**](https://github.com/embeddedos-org/eSec) | Security framework for EmbeddedOS — crypto abstraction, key management, attestation |
-| 🌐 | [**eNet**](https://github.com/embeddedos-org/eNet) | Networking subsystem — TCP/IP, UDP, DHCP, DNS, MQTT |
-| 🌊 | [**eFlow**](https://github.com/embeddedos-org/eFlow) | Visual programming and dataflow authoring for EmbeddedOS |
+| [EoSim](https://github.com/embeddedos-org/EoSim) | public | Hardware and platform simulator (native engine, QEMU and Renode back ends, GUI dashboard, MCP server). |
+| [EoStudio](https://github.com/embeddedos-org/EoStudio) | public | Visual design IDE: UI, 3D, CAD, hardware and code generation. |
+| [eCAD-Hardware-Products](https://github.com/embeddedos-org/eCAD-Hardware-Products) | public | Hardware designs, EE documents and board datasheets. |
+| [epu](https://github.com/embeddedos-org/epu) | public | Architecture planning for the EPU, a proposed heterogeneous processor. |
+| [eFPGA](https://github.com/embeddedos-org/eFPGA) | public | Research on a vendor-neutral, parameterized FPGA/eFPGA fabric. |
 
-### 🩺 Domain Solutions
+### Organization, build and public sites
 
-| | Repo | Description |
+| Repo | Visibility | Description |
 | --- | --- | --- |
-| ❤️‍🩹 | [**eos-health**](https://github.com/embeddedos-org/eos-health) | Unified mono-repo for health devices |
-| ✈️ | [**eos-aero**](https://github.com/embeddedos-org/eos-aero) | Aerospace profile — functional-safety oriented builds |
+| [embeddedos-stack](https://github.com/embeddedos-org/embeddedos-stack) | private | Unified build, test and release manifest for the organization's repos. Formerly `eFab`. |
+| [.github](https://github.com/embeddedos-org/.github) | public | Org-wide community files, reusable CI workflows, standards and the org profile page. |
+| [embeddedos-org](https://github.com/embeddedos-org/embeddedos-org) | public | This repository: landing index and static site copy. |
+| [www.embeddedos.org](https://github.com/embeddedos-org/www.embeddedos.org) | private | Source of the live website. |
+| [embeddedos-org.github.io](https://github.com/embeddedos-org/embeddedos-org.github.io) | public | Older developer portal (parked). |
+| [eBooks](https://github.com/embeddedos-org/eBooks) | public | Books from the EmbeddedOS Research Foundation. |
 
-### 🤖 AI Agents & Language Models
+The [stacks page](stacks/index.html) in this repository describes an `eFab`
+manifest repository with an `eai-edge` profile. eFab was renamed to
+`embeddedos-stack`, so `github.com/embeddedos-org/eFab` now redirects to that
+private repository, which holds the `eai-edge` manifest. Public visitors
+cannot open it.
 
-| | Repo | Description |
-| --- | --- | --- |
-| 🧠 | [**eosllm**](https://github.com/embeddedos-org/eosllm) | EoS LLM — on-device language model runtime |
+## Quick start
 
-![Full Index Banner](https://img.shields.io/badge/━━%20Full%20Repo%20Index%20━━-e3b341?style=flat-square)
-
-## 🗂 Full Repo Index (26)
-
-Beyond the 13 canonical products, the org hosts supporting, meta, and
-in-progress repos. Current as of 2026-10-04:
-
-| Repo | Visibility | Role |
-| --- | --- | --- |
-| [eos](https://github.com/embeddedos-org/eos) | public | The EoS operating system |
-| [eBoot](https://github.com/embeddedos-org/eBoot) | public | Bootloader for any hardware |
-| [ebuild](https://github.com/embeddedos-org/ebuild) | public | Build tool |
-| [eAI](https://github.com/embeddedos-org/eAI) | public | AI layer |
-| [eosllm](https://github.com/embeddedos-org/eosllm) | public | On-device LLM runtime |
-| [eNI](https://github.com/embeddedos-org/eNI) | public | Neural Interface Adapter |
-| [eIPC](https://github.com/embeddedos-org/eIPC) | public | Secure IPC |
-| [EoSim](https://github.com/embeddedos-org/EoSim) | public | Hardware/platform simulator + MCP server |
-| [EoStudio](https://github.com/embeddedos-org/EoStudio) | public | Visual design IDE |
-| [eSec](https://github.com/embeddedos-org/eSec) | public | Security framework |
-| [eNet](https://github.com/embeddedos-org/eNet) | public | Networking subsystem |
-| [eFlow](https://github.com/embeddedos-org/eFlow) | public | Visual dataflow authoring |
-| [eDB](https://github.com/embeddedos-org/eDB) | public | Embedded database manager |
-| [eApps](https://github.com/embeddedos-org/eApps) | public | App marketplace & store |
-| [eBrowser](https://github.com/embeddedos-org/eBrowser) | public | Privacy-first browser |
-| [eOffice](https://github.com/embeddedos-org/eOffice) | public | Office suite |
-| [eCAD-Hardware-Products](https://github.com/embeddedos-org/eCAD-Hardware-Products) | public | Hardware designs & board datasheets |
-| [eFirmware](https://github.com/embeddedos-org/eFirmware) | public | Board firmware |
-| [eos-health](https://github.com/embeddedos-org/eos-health) | public | Health devices mono-repo |
-| [eos-aero](https://github.com/embeddedos-org/eos-aero) | public | Aerospace profile |
-| [embeddedos-stack](https://github.com/embeddedos-org/embeddedos-stack) | private | Unified build/test/release manifest |
-| [eVera](https://github.com/embeddedos-org/eVera) | private | Autonomous agent for human life |
-| [www.embeddedos.org](https://github.com/embeddedos-org/www.embeddedos.org) | public | Developer portal (live site) |
-| [embeddedos-org.github.io](https://github.com/embeddedos-org/embeddedos-org.github.io) | public | Legacy static site (parked) |
-| [.github](https://github.com/embeddedos-org/.github) | public | Org-wide CI, standards, reusable workflows |
-| [embeddedos-org](https://github.com/embeddedos-org/embeddedos-org) | public | This repo — org landing index |
-
-![Security Banner](https://img.shields.io/badge/━━%20Security%20━━-f85149?style=flat-square)
-
-## 🛡 Security & EU CRA readiness
-
-Security reports go through [`SECURITY.md`](SECURITY.md) — coordinated
-vulnerability disclosure, **not** public issues. Org-wide policy lives in
-[eSec](https://github.com/embeddedos-org/eSec) (`SECURITY.md`,
-`.well-known/security.txt`, `docs/cvd-intake.md`).
-
-For the EU Cyber Resilience Act, the org ships reusable CI building blocks in
-[`.github`](https://github.com/embeddedos-org/.github):
-
-- `reusable-sbom.yml` — CycloneDX + SPDX SBOM generation on every build
-- `reusable-kev-scan.yml` — fail the build when a dependency matches a
-  CISA Known Exploited Vulnerability
-
-Repos adopt them one by one; SBOMs are retained as build artifacts.
-
-![Meta Banner](https://img.shields.io/badge/━━%20Meta--Repos%20━━-79c0ff?style=flat-square)
-
-## 🧰 Meta-Repos (not part of the canonical 13)
-
-These repositories compose, route to, or describe the canonical roster. They are
-**explicitly excluded** from the 13-product / 14-book canon — adding one does not
-bump the canon counts.
-
-| | Repo | Role |
-| --- | --- | --- |
-| 🚀 | [**embeddedos-org**](https://github.com/embeddedos-org/embeddedos-org) | This repo — org landing index. |
-| 🌐 | [**embeddedos-org.github.io**](https://github.com/embeddedos-org/embeddedos-org.github.io) | Developer portal (the live site at <https://embeddedos-org.github.io>). |
-| 🏭 | [**eFab**](https://github.com/embeddedos-org/eFab) | Stack fabricator — manifest-only meta-repo that pins versions, fetches sources, and runs end-to-end smoke tests for opinionated bundles of canonical products. v0.1.0 ships the `eai-edge` profile (ENI + EIPC + eAI). |
-
-![Quickstart Banner](https://img.shields.io/badge/━━%20Quick%20Start%20━━-f0883e?style=flat-square)
-
-## ⚡ Quick Start
+### Work on this repository
 
 ```bash
-# 🔧 Build the OS
-git clone https://github.com/embeddedos-org/eos.git && cd eos
-cmake -B build -DEOS_PRODUCT=robot -DEOS_BUILD_TESTS=ON
-cmake --build build && ctest --test-dir build
+# Canonical product/book count check (no dependencies)
+python3 scripts/check-product-canon.py
 
-# 🔐 Build the bootloader
-git clone https://github.com/embeddedos-org/eBoot.git && cd eBoot
-cmake -B build -DEBLDR_BOARD=stm32f4 && cmake --build build
+# Python test suites (standard library only)
+python3 tests/run_all_tests.py
 
-# 🔬 Run the simulator
-pip install eosim && eosim run stm32f4 --timeout 30
+# Community and governance checks (needs PyYAML)
+python3 -m unittest tests.governance.test_community_governance
 
-# 🏪 Browse the App Store
-open https://embeddedos-org.github.io/eApps/
+# Serve the static pages and run the Playwright browser checks
+npm ci
+npm run serve            # http://localhost:8080
+npm run test:chromium
 ```
 
-![Link Tree Banner](https://img.shields.io/badge/━━%20Link%20Tree%20━━-79c0ff?style=flat-square)
+Results from a local run on 2026-12-11 (macOS):
 
-## 🌳 Link Tree
+| Command | Exit | Result |
+| --- | --- | --- |
+| `python3 scripts/check-product-canon.py` | 0 | Scanned 56 files, no violations. |
+| `python3 tests/run_all_tests.py` | 1 | 278 distinct tests, 27 failures (see [Status](#status)). |
+| `python3 -m unittest tests.governance.test_community_governance` | 1 | 6 tests, 2 failures: the pinned policy SHA in `linked-issue.yml` and the wiki snapshot hashes no longer match the test's expected values. |
+| `npm ci`, `npm run serve`, `npm run test:chromium` | not run | Need a network install and a Chromium browser. |
 
-| Property | URL |
+`playwright.config.js` explains that `tests/links.spec.js` reports sibling
+project paths such as `/eos/` as 404 when served locally; point `BASE_URL` at a
+deployment to check links properly.
+
+Do not run `scripts/build-deploy.py` in your working tree. It minifies every
+HTML, CSS and JS file in place and deletes `tests/` and `.github/`; it is meant
+for a throwaway deploy branch.
+
+### Build the main products
+
+These commands come from the product repositories' own READMEs. They were not
+run as part of this repository; see each README for prerequisites and
+toolchains.
+
+```bash
+# eos: host build with unit tests
+git clone https://github.com/embeddedos-org/eos.git && cd eos
+cmake -B build/host -DEOS_BUILD_TESTS=ON -DEOS_PRODUCT=vbox_test
+cmake --build build/host --parallel
+ctest --test-dir build/host --output-on-failure
+
+# eBoot: host unit tests (Release board builds need a cross toolchain and
+# an Ed25519 production key)
+git clone https://github.com/embeddedos-org/eBoot.git && cd eBoot
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DEBLDR_BUILD_TESTS=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+
+# EoSim: install from GitHub, then list and run platforms
+pip install git+https://github.com/embeddedos-org/eosim.git
+eosim list
+eosim run arm64-linux
+```
+
+## Repository layout
+
+```text
+index.html, *.html     Static site pages (home, books, getting started, ...)
+docs/                  Product documentation pages, wiki snapshot, media
+eApps/, stacks/        App-store and stacks pages
+js/, style.css         Shared site chrome (navigation/footer), scripts, styles
+images/                Brand, hero and product images
+tests/*.spec.js        Playwright browser checks
+tests/*/test_*.py      Python checks (most run by tests/run_all_tests.py)
+scripts/               Canon check and deploy minifier
+.github/               Workflows, PR template, issue config, Dependabot
+.ai/, *.md             Contributor and AI-agent working rules
+```
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md): repository purpose, layout and change rules.
+- [CONTRIBUTING.md](CONTRIBUTING.md): where to send changes.
+- [TESTING.md](TESTING.md) and [VERIFY.md](VERIFY.md): testing and
+  verification standards.
+- [docs/wiki/](docs/wiki/): snapshot of the GitHub Wiki pages.
+- [CHANGELOG.md](CHANGELOG.md) and [CITATION.cff](CITATION.cff).
+
+## Community
+
+| Link | URL |
 | --- | --- |
-| 🌐 Website | <https://embeddedos-org.github.io> |
-| 📚 Book Library | <https://embeddedos-org.github.io/books.html> |
-| 🏪 App Store | <https://embeddedos-org.github.io/eApps/> |
-| 📖 Documentation | <https://embeddedos-org.github.io/docs/> |
-| 🏭 Stacks | <https://embeddedos-org.github.io/stacks/> |
-| 🛠 Get Started | <https://embeddedos-org.github.io/getting-started.html> |
-| 🔬 Hardware Lab | <https://embeddedos-org.github.io/hardware-lab.html> |
-| 🧒 Kids Mode | <https://embeddedos-org.github.io/kids.html> |
-| 💬 Discussions | <https://github.com/embeddedos-org/embeddedos-org/discussions> |
-| 📚 Wiki | <https://github.com/embeddedos-org/embeddedos-org/wiki> |
-| 🐛 Issues | <https://github.com/embeddedos-org/embeddedos-org/issues> |
-| 📋 Projects | <https://github.com/orgs/embeddedos-org/projects> |
-| 🤖 Contributor guidance | [`AGENTS.md`](https://github.com/embeddedos-org/embeddedos-org/blob/master/AGENTS.md) |
-| 🏢 Org Profile | <https://github.com/embeddedos-org> |
-| 🏭 eFab (manifest meta-repo) | <https://github.com/embeddedos-org/eFab> |
+| Wiki | <https://github.com/embeddedos-org/embeddedos-org/wiki> |
+| Discussions | <https://github.com/embeddedos-org/embeddedos-org/discussions> |
+| Issues | <https://github.com/embeddedos-org/embeddedos-org/issues> |
+| Projects | <https://github.com/orgs/embeddedos-org/projects> |
+| Contributor guidance | <https://github.com/embeddedos-org/embeddedos-org/blob/master/AGENTS.md> |
+| Org profile | <https://github.com/embeddedos-org> |
 
-![Contribute Banner](https://img.shields.io/badge/━━%20Contributing%20━━-f778ba?style=flat-square)
+## Security
 
-## 🤝 Contributing
+Report vulnerabilities through [SECURITY.md](SECURITY.md) (coordinated
+disclosure), not public issues. Org-wide security policy lives in
+[eSec](https://github.com/embeddedos-org/eSec).
 
-This repo is a **landing index**, so most code contributions belong in the downstream
-product repos listed above. For changes here:
-
-1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for the short stub specific to
-   this repo, and the per-product `CONTRIBUTING.md` inside each downstream
-   product repository for the
-   detailed coding standards / commit conventions / review process applicable there.
-2. Open an issue or PR using the templates in [`.github/`](.github/).
-3. Follow our [Code of Conduct](CODE_OF_CONDUCT.md) (Contributor Covenant 2.1).
-4. Report security concerns via [`SECURITY.md`](SECURITY.md), **not** public issues.
-
-![Footer Banner](https://img.shields.io/badge/━━%20Made%20with%20❤️%20━━-f85149?style=flat-square)
-
-<div align="center">
-
-**MIT License** · Made with ❤️ by
-[Srikanth Patchava](https://github.com/embeddedos-org) & Contributors
-
-[🌐 Website](https://embeddedos-org.github.io) ·
-[📚 Books](https://embeddedos-org.github.io/books.html) ·
-[🏪 Apps](https://embeddedos-org.github.io/eApps/) ·
-[🏭 Stacks](https://embeddedos-org.github.io/stacks/) ·
-[⭐ Star EoS](https://github.com/embeddedos-org/eos)
-
-</div>
+The [`.github`](https://github.com/embeddedos-org/.github) repository provides
+two opt-in reusable workflows, written with the EU Cyber Resilience Act in
+mind: `reusable-sbom.yml` (CycloneDX and SPDX SBOMs) and
+`reusable-kev-scan.yml` (fails a build when a dependency in the SBOM matches a
+CISA Known Exploited Vulnerability). Repositories adopt them individually; they
+run only where a repository calls them.
 
 <!-- begin: release-model (audit-2026-05) -->
 ## Release model
@@ -314,9 +255,29 @@ product repos listed above. For changes here:
 `master` is the line of development; every PR lands here. `release` is a
 rolling pointer to the latest released `vX.Y.Z` tag, updated automatically
 by [`.github/workflows/sync-release-branch.yml`](.github/workflows/sync-release-branch.yml).
-Tags are immutable.
+Tags are immutable. The latest tag in this repository is `v3.0.1`.
 
 See [embeddedos-org/.github/STANDARDS.md](https://github.com/embeddedos-org/.github/blob/master/STANDARDS.md)
-for the org-wide tag scheme, release model, and the compliance frameworks
-every product targets.
+for the org-wide tag scheme and release model.
 <!-- end: release-model (audit-2026-05) -->
+
+## Contributing
+
+This repository is a landing index, so most code contributions belong in the
+product repositories listed above. For changes here:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Most
+   product repositories have their own `CONTRIBUTING.md` with their coding
+   standards and review process.
+2. Open an issue first. Human-authored pull requests must close a real issue
+   in this repository with a keyword such as `Fixes #123` (the linked-issue
+   workflow checks for a same-repository closing reference), and follow
+   [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md).
+3. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) (Contributor Covenant 2.1)
+   and use [Conventional Commits](https://www.conventionalcommits.org/).
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2024-2026 EmbeddedOS (EoS) Research Foundation.
+
+Made by [Srikanth Patchava](https://github.com/embeddedos-org) and contributors.
