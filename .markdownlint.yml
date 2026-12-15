@@ -1,8 +1,9 @@
 # markdownlint configuration for the embeddedos-org profile repo.
 #
-# markdownlint-cli auto-discovers this file, so the lint-readme workflow
-# needs no changes. Each rule below encodes a deliberate decision from
-# the 2026-10-04/05 lint cleanups — do not "simplify" this file back to
+# markdownlint-cli auto-discovers this file, so the markdownlint job in
+# .github/workflows/ci.yml (formerly lint-readme.yml) needs no changes.
+# Each rule below encodes a deliberate decision from the 2026-10-04/05
+# lint cleanups — do not "simplify" this file back to
 # defaults without re-running the linter.
 
 # MD013 (line-length): the README is a 26-repo link index. Its table rows

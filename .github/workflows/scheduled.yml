@@ -1,5 +1,9 @@
-name: health-check
+name: Scheduled
 
+# Every cron-triggered job for this repository (weekly health check).
+# governance/workflows.json in embeddedos-org/.github limits this repository
+# to a fixed set of workflow files; add a job to an existing file instead of
+# adding a file.
 on:
   schedule:
     # Weekly — Mondays 06:00 UTC
@@ -9,14 +13,14 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
+  # Was health-check.yml.
   linkinator:
     name: Crawl live sites for broken links
     runs-on: ubuntu-latest
+    concurrency:
+      group: health-check-${{ github.ref }}
+      cancel-in-progress: false
     steps:
       - name: Setup Node
         uses: actions/setup-node@v4

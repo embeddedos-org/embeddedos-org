@@ -60,8 +60,8 @@ the source of technical truth. The organization profile page at
 
 | Property | URL | Notes |
 | --- | --- | --- |
-| Website | <https://www.embeddedos.org> | The live site that the weekly `health-check` workflow crawls. |
-| Developer portal | <https://embeddedos-org.github.io> | Older portal. The `health-check` workflow describes it as parked and frozen. |
+| Website | <https://www.embeddedos.org> | The live site that the weekly health check (`linkinator` job in `.github/workflows/scheduled.yml`) crawls. |
+| Developer portal | <https://embeddedos-org.github.io> | Older portal. The weekly health check describes it as parked and frozen. |
 | Books | <https://embeddedos-org.github.io/books.html> | Lists 14 titles. |
 | App store page | <https://embeddedos-org.github.io/eApps/> | |
 | Documentation hub | <https://embeddedos-org.github.io/docs/> | This repo's copy has 12 product pages plus an index. |
@@ -164,7 +164,7 @@ Results from a local run on 2026-12-11 (macOS):
 | --- | --- | --- |
 | `python3 scripts/check-product-canon.py` | 0 | Scanned 56 files, no violations. |
 | `python3 tests/run_all_tests.py` | 1 | 278 distinct tests, 27 failures (see [Status](#status)). |
-| `python3 -m unittest tests.governance.test_community_governance` | 1 | 6 tests, 2 failures: the pinned policy SHA in `linked-issue.yml` and the wiki snapshot hashes no longer match the test's expected values. |
+| `python3 -m unittest tests.governance.test_community_governance` | 1 | 6 tests, 2 failures: the pinned policy SHA in `linked-issue.yml` (now `pr-policy.yml`) and the wiki snapshot hashes no longer match the test's expected values. |
 | `npm ci`, `npm run serve`, `npm run test:chromium` | not run | Need a network install and a Chromium browser. |
 
 `playwright.config.js` explains that `tests/links.spec.js` reports sibling
@@ -254,7 +254,7 @@ run only where a repository calls them.
 
 `master` is the line of development; every PR lands here. `release` is a
 rolling pointer to the latest released `vX.Y.Z` tag, updated automatically
-by [`.github/workflows/sync-release-branch.yml`](.github/workflows/sync-release-branch.yml).
+by the `sync` job in [`.github/workflows/release.yml`](.github/workflows/release.yml).
 Tags are immutable. The latest tag in this repository is `v3.0.1`.
 
 See [embeddedos-org/.github/STANDARDS.md](https://github.com/embeddedos-org/.github/blob/master/STANDARDS.md)

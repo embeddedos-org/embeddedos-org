@@ -47,6 +47,11 @@ When two conflict, the earlier wins.
 - Tests for new behaviour.
 - Documentation updated when behaviour, API or setup changes.
 - State the reasoning behind non-obvious design decisions.
+- Do not add GitHub Actions workflow files. This repository may only have the
+  workflow files listed in governance/workflows.json in embeddedos-org/.github
+  (ci.yml, pr-policy.yml, codeql.yml, scorecard.yml, scheduled.yml, release.yml,
+  docs.yml). Add a job to one of those files; CI's workflow-guard job fails on
+  any other file.
 
 ## Evidence
 
