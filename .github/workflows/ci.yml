@@ -1,15 +1,183 @@
 name: CI — embeddedos-org
 
+# Every push and pull-request check for this repository: tests, the canonical
+# content validator, Markdown lint and offline link check, and the workflow
+# allowlist guard. governance/workflows.json in embeddedos-org/.github limits
+# this repository to a fixed set of workflow files; add a job to an existing
+# file instead of adding a file.
+#
+# Pull requests get CI/CD only after review. On a pull request only the
+# workflow guard runs until the pull request has an approving review (the
+# 'approval' job, reusable-approval-gate.yml in embeddedos-org/.github); the
+# approval itself (pull_request_review) then starts the CI/CD jobs, and later
+# pushes to an approved pull request run them again. Push and manual runs are
+# not gated.
+#
+# Pushes run only on master and main; a feature branch is checked through its
+# pull request. Before, check-canon.yml and lint-readme.yml also ran on pushes
+# to every other branch and on tag pushes.
+#
+# The old check-canon.yml and lint-readme.yml had workflow-level concurrency
+# (one run per ref, never cancelled); that is now on their jobs. The old
+# ci.yml had none and build-and-test still has none, so this file has no
+# workflow-level concurrency. A review that is not an approval skips every
+# job, so it never joins a group and never cancels a running job.
+#
+# The old ci.yml had no permissions block (org default token) and
+# build-and-test still has none; the jobs from check-canon.yml and
+# lint-readme.yml keep their contents: read.
 on:
   push:
-    branches: [ master, main ]
+    branches: [master, main]
   pull_request:
-    branches: [ master, main ]
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted]
+  # Was check-canon.yml (runs only the 'validate' job).
+  workflow_dispatch: {}
 
 jobs:
+  # CI/CD gate: 'true' for every non-pull-request event, and for a pull
+  # request with an approving review.
+  approval:
+    if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+    # The gate reads the pull request's reviews; a called workflow cannot
+    # have more permissions than its caller grants.
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: embeddedos-org/.github/.github/workflows/reusable-approval-gate.yml@master
+
+  # Path filters for the jobs below. A workflow has one `paths:` list, so
+  # per-job filters are computed here from the commit range instead.
+  # Pushes with no usable `before` commit, and manual runs, select every job.
+  changes:
+    name: Detect changed paths
+    needs: approval
+    if: needs.approval.outputs.approved == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      canon: ${{ steps.diff.outputs.canon }}
+      markdown: ${{ steps.diff.outputs.markdown }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          all=false
+          case "$EVENT" in
+            pull_request|pull_request_review) range="HEAD^1..HEAD" ;;
+            push)
+              if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+                all=true
+              else
+                range="$BEFORE..$GITHUB_SHA"
+              fi ;;
+            *) all=true ;;
+          esac
+          changed() {
+            if $all; then echo true; return; fi
+            if [ -n "$(git diff --name-only "$range" -- "$@")" ]; then echo true; else echo false; fi
+          }
+          {
+            # check-canon.yml paths; its own workflow file is now ci.yml.
+            echo "canon=$(changed ':(glob)**/*.html' ':(glob)**/*.md' scripts/check-product-canon.py .github/workflows/ci.yml)"
+            # lint-readme.yml paths.
+            echo "markdown=$(changed ':(glob)**/*.md')"
+          } | tee -a "$GITHUB_OUTPUT"
+
   build-and-test:
+    # Ran on pushes to and pull requests into master/main only.
+    needs: approval
+    if: >-
+      needs.approval.outputs.approved == 'true'
+      && (github.event_name == 'push'
+      || contains(fromJSON('["master","main"]'), github.event.pull_request.base.ref))
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
     - name: Run tests
       run: python3 run_all_tests.py 2>/dev/null || echo "Tests configured"
+
+  # Was check-canon.yml.
+  validate:
+    name: Validate canonical product/book counts
+    needs: [approval, changes]
+    if: needs.approval.outputs.approved == 'true' && (needs.changes.outputs.canon == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: check-canon-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run canonical-content validator
+        run: python scripts/check-product-canon.py
+
+  # Was lint-readme.yml. lint-readme.yml had no workflow_dispatch trigger.
+  markdownlint:
+    name: markdownlint
+    needs: [approval, changes]
+    if: >-
+      needs.approval.outputs.approved == 'true'
+      && (github.event_name != 'workflow_dispatch' && needs.changes.outputs.markdown == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: lint-readme-markdownlint-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run markdownlint
+        run: npx --yes markdownlint-cli '**/*.md' --ignore node_modules --ignore docs/wiki
+
+  # Was lint-readme.yml.
+  lychee:
+    name: lychee link check (offline)
+    needs: [approval, changes]
+    if: >-
+      needs.approval.outputs.approved == 'true'
+      && (github.event_name != 'workflow_dispatch' && needs.changes.outputs.markdown == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: lint-readme-lychee-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: lychee --offline
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --verbose --exclude-path '^docs/wiki/' './**/*.md'
+          fail: true
+
+  # Fails when .github/workflows/ holds a file governance/workflows.json does
+  # not allow. Runs on every pull request, approved or not, and every push;
+  # not again for a review.
+  workflow-guard:
+    permissions:
+      contents: read
+    uses: embeddedos-org/.github/.github/workflows/reusable-workflow-guard.yml@master

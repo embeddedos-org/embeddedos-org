@@ -29,8 +29,11 @@ COMMUNITY_URLS = {
 
 class CommunityGovernanceTest(unittest.TestCase):
     def test_linked_issue_workflow_pins_uses_and_policy_ref(self):
+        # The linked-issue policy job moved from linked-issue.yml into
+        # pr-policy.yml (org workflow allowlist, governance/workflows.json in
+        # embeddedos-org/.github).
         workflow = (
-            ROOT / ".github" / "workflows" / "linked-issue.yml"
+            ROOT / ".github" / "workflows" / "pr-policy.yml"
         ).read_text(encoding="utf-8")
         parsed = yaml.safe_load(workflow)
         self.assertIsInstance(parsed, dict)
