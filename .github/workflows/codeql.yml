@@ -18,7 +18,9 @@ on:
   # pull_request_review has no branch filter; 'analyze' checks the base
   # branch itself so it keeps the pull_request branch list above.
   pull_request_review:
-    types: [submitted]
+    # 'dismissed' matters: dismissing a changes-requested review can leave a
+    # qualifying approval in place, and no other event would re-evaluate it.
+    types: [submitted, dismissed]
   schedule:
     - cron: "30 5 * * 1"
 
@@ -37,7 +39,14 @@ jobs:
   # CI/CD gate: 'true' for every non-pull-request event, and for a pull
   # request with an approving review.
   approval:
-    if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+    # On a dismissal review.state is 'dismissed', so the approved-only test
+    # would skip this job and take every job that needs it. The gate re-reads
+    # the pull request's reviews live, so dismissing the last approval still
+    # yields approved=false and the gated jobs still skip.
+    if: >-
+      github.event_name != 'pull_request_review'
+      || github.event.review.state == 'approved'
+      || github.event.action == 'dismissed'
     # The gate reads the pull request's reviews; a called workflow cannot
     # have more permissions than its caller grants.
     permissions:
